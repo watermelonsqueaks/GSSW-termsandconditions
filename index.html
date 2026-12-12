@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Terms of Service | GEEKSKIDSCHOOLWORK</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #050505;
+    --panel: #101010;
+    --panel2: #171717;
+    --text: #f5f5f5;
+    --muted: #b9b9b9;
+    --line: #333;
+    --accent: #fff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  #termsScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.055), transparent 48%),
+      #050505;
+    transition: opacity .35s ease, visibility .35s ease;
+  }
+  #termsScreen.dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
+  .brand-wrap { width: min(100%, 760px); text-align: center; padding: 5px 0 18px; }
+  #brandCanvas { display: block; width: 100%; height: 64px; }
+  .eyebrow {
+    margin: 0;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 4px 0 0;
+    font-size: clamp(23px, 4vw, 32px);
+    letter-spacing: .07em;
+    font-weight: 800;
+  }
+  .subtitle { color: var(--muted); margin: 4px 0 0; font-size: 13px; }
+  .terms-panel {
+    width: min(100%, 760px);
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 25px clamp(18px, 4vw, 34px);
+    background: linear-gradient(145deg, #111, #090909);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 10px 45px rgba(0,0,0,.55);
+    scrollbar-color: #666 #151515;
+    scrollbar-width: thin;
+  }
+  .notice {
+    padding: 13px 15px;
+    margin: 0 0 22px;
+    border: 1px solid #555;
+    border-left: 3px solid #eee;
+    border-radius: 6px;
+    background: #171717;
+    color: #eee;
+    font-size: 13px;
+  }
+  h2 { font-size: 16px; margin: 24px 0 7px; color: #fff; }
+  p, li { color: #d0d0d0; font-size: 13.5px; }
+  p { margin: 7px 0 10px; }
+  ul { padding-left: 21px; margin: 7px 0 12px; }
+  li { margin: 5px 0; }
+  .game {
+    padding: 12px 14px;
+    margin: 10px 0;
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 7px;
+  }
+  .game h3 { margin: 0 0 4px; font-size: 14px; color: white; }
+  .game p { margin: 0; }
+  .footer-note { color: #999; font-size: 11px; margin-top: 24px; }
+  .key-takeaway { color: #fff; font-size: clamp(16px, 2.2vw, 19px); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; line-height: 1.55; margin: 24px 0 18px; }
+  .action-area {
+    width: min(100%, 760px);
+    padding: 16px 0 2px;
+    text-align: center;
+  }
+  .age-check {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    color: #ddd;
+    font-size: 12px;
+  }
+  .age-check input { accent-color: white; width: 16px; height: 16px; }
+  button {
+    width: min(100%, 420px);
+    min-height: 49px;
+    padding: 13px 20px;
+    border: 1px solid #fff;
+    border-radius: 7px;
+    background: #f4f4f4;
+    color: #050505;
+    font-weight: 800;
+    letter-spacing: .09em;
+    cursor: pointer;
+    transition: background .18s, transform .18s, box-shadow .18s;
+  }
+  button:hover:not(:disabled) {
+    background: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 0 18px rgba(255,255,255,.22);
+  }
+  button:disabled { opacity: .35; cursor: not-allowed; }
+  .button-hint { color: #888; font-size: 11px; margin: 8px 0 0; }
+  #siteContent {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 18px;
+    text-align: center;
+    background: #050505;
+  }
+  #siteContent.visible { display: block; }
+  #siteContent h2 { font-size: 22px; }
+  #siteContent p { color: #aaa; }
+  @media (max-height: 650px) {
+    #termsScreen { padding-top: 10px; padding-bottom: 10px; }
+    .brand-wrap { padding-bottom: 8px; }
+    #brandCanvas { height: 48px; }
+    .terms-panel { padding-top: 15px; padding-bottom: 15px; }
+    .action-area { padding-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<section id="termsScreen" aria-label="Terms of Service">
+  <header class="brand-wrap">
+    <canvas id="brandCanvas" aria-label="GEEKSKIDSCHOOLWORK"></canvas>
+    <p class="eyebrow">Website access agreement</p>
+    <h1>Terms of Service</h1>
+    <p class="subtitle">Please read before continuing.</p>
+  </header>
+
+  <main class="terms-panel" tabindex="0">
+    <div class="notice">
+      <strong>CONTENT AND AGE WARNING:</strong> This website includes links to games that may contain mature, disturbing, violent, sexual, or otherwise offensive material. Some titles are intended for mature audiences. Do not continue unless you are at least 17 years old and have read these terms.
+    </div>
+
+    <h2>1. Agreement and acceptance</h2>
+    <p>By selecting “I AM 17+ — CONTINUE,” you confirm that you are at least 17 years old, that you have read these Terms of Service, and that you choose to access this website voluntarily. If you are under 17, do not continue. If you do not agree with these terms, leave the website.</p>
+    <p>This age confirmation is an honor-based statement and is not an independent identity or age-verification system.</p>
+
+    <h2>2. Mature and potentially disturbing content</h2>
+    <p>GEEKSKIDSCHOOLWORK may link to or host games and other material containing, depicting, or discussing subjects including, but not limited to:</p>
+    <ul>
+      <li>Graphic or realistic violence, weapons, fighting, death, blood, and gore.</li>
+      <li>Suicide, suicidal thoughts, self-harm, depression, psychological horror, and distressing themes.</li>
+      <li>Sexual references, suggestive situations, nudity, and other sexual content.</li>
+      <li>Strong language, criminal activity, drugs, alcohol, and other mature themes.</li>
+      <li>Nazi imagery, extremist symbols, historical propaganda, and swastikas.</li>
+    </ul>
+    <p>Content descriptions are not exhaustive. A game may contain material not listed here, and content can vary by version, modification, or source. Use your own judgment and stop playing if material makes you uncomfortable.</p>
+
+    <h2>3. Game-specific content notices</h2>
+    <div class="game">
+      <h3>Doki Doki Literature Club</h3>
+      <p>Psychological horror, disturbing imagery, depression, suicide and self-harm themes, emotional distress, manipulation, and unsettling scenes. This game may be especially upsetting to some players.</p>
+    </div>
+    <div class="game">
+      <h3>Grand Theft Auto III</h3>
+      <p>Frequent violence, firearms, criminal activity, blood, strong language, sexual references, suggestive material, and depictions of drugs and adult situations.</p>
+    </div>
+    <div class="game">
+      <h3>Grand Theft Auto: Vice City</h3>
+      <p>Frequent violence, firearms, criminal activity, blood, strong language, sexual references and suggestive material, and depictions of drugs and other mature situations.</p>
+    </div>
+    <div class="game">
+      <h3>Call of Duty Zombies — NZP</h3>
+      <p>Fictional combat, firearms, zombies, violence, blood and gore. Certain versions or maps may include swastikas and other Nazi or World War II extremist imagery. Do not play if such imagery is offensive or distressing to you.</p>
+    </div>
+    <div class="game">
+      <h3>Wolfenstein: Return to Castle Wolfenstein</h3>
+      <p>Intense combat, firearms, violence, blood and gore, disturbing imagery, Nazi characters, symbols, and swastikas. The game includes historical and fictional extremist imagery. Do not play if you find these symbols or themes offensive or distressing.</p>
+    </div>
+
+    <h2>4. School rules and access are your responsibility</h2>
+    <p>This website is not affiliated with, endorsed by, or operated on behalf of any school, school district, teacher, administrator, or educational institution unless explicitly stated. The website does not grant permission to access games or websites on school-owned devices, school networks, or during school hours.</p>
+    <p>You are solely responsible for understanding and following the rules, acceptable-use policies, device restrictions, classroom instructions, and other requirements that apply to you. Do not use this website where it is prohibited, and do not attempt to bypass school filters, monitoring, security controls, or administrative restrictions.</p>
+    <p>Accessing this website does not excuse a violation of school rules. Your school may independently review activity and apply its own policies. GEEKSKIDSCHOOLWORK cannot prevent or control school or administrative decisions.</p>
+
+    <h2>5. Disclaimer of responsibility</h2>
+    <p>To the fullest extent permitted by applicable law, GEEKSKIDSCHOOLWORK and its operator disclaim responsibility for consequences arising from a visitor's access to or use of this website or linked games, including school discipline, administrative action, loss of access to a device or network, personal reactions to mature content, or actions taken by third-party websites and services.</p>
+    <p>You choose whether to access and play the content, and you are responsible for your own decisions and conduct. This section does not remove or limit any responsibility that cannot legally be excluded, and it does not guarantee that the website operator is immune from claims or consequences.</p>
+
+    <h2>6. Third-party games and links</h2>
+    <p>Games, files, services, and external websites may be created or operated by third parties. GEEKSKIDSCHOOLWORK does not necessarily own, control, review, or guarantee third-party content, availability, accuracy, safety, or legality. Third-party content may change without notice. Use external links and downloads at your own discretion and follow the applicable third-party terms.</p>
+
+    <h2>7. Acceptable use</h2>
+    <p>You agree not to use this website to break laws, harass others, distribute harmful material, interfere with systems, or evade rules or security restrictions. You must respect the rights of other people and the owners of games and other content.</p>
+
+    <h2>8. Changes and availability</h2>
+    <p>Website features, games, links, and these terms may change or be removed at any time. Continued use after updated terms are posted means you accept the updated terms to the extent permitted by law. The website is provided “as is” and may be unavailable or contain errors.</p>
+
+    <h2>9. No support or contact channel</h2>
+    <p>GEEKSKIDSCHOOLWORK does not provide a public contact form, support email, phone number, or other customer-support channel. Visitors should not expect to be able to contact the website operator through this site or to receive a response to complaints, requests, or messages.</p>
+    <p>The website operator is not obligated to respond to individual complaints, requests from visitors, parents, teachers, or school administrators, or demands to change, remove, or reorganize website content. The operator generally retains discretion over the site's content and design and does not promise to modify the website because an individual is unhappy with it. Nothing in this section prevents changes the operator independently chooses to make, or changes required by applicable law or a valid legal order.</p>
+    <p class="key-takeaway">If a game's content may offend or upset you, do not launch it. You can choose not to use the website.</p>
+
+    <p class="footer-note">Last updated: December 11, 2026. This document is a general website-use notice, not legal advice. Consider having a qualified lawyer review it before relying on it as a legal agreement.</p>
+  </main>
+
+  <footer class="action-area">
+    <label class="age-check">
+      <input id="ageConfirm" type="checkbox">
+      <span>I confirm that I am 17 years of age or older.</span>
+    </label>
+    <button id="continueButton" type="button" disabled>I AM 17+ — CONTINUE</button>
+    <p class="button-hint">You must confirm your age to continue.</p>
+  </footer>
+</section>
+
+<main id="siteContent">
+  <canvas id="brandCanvasAfter" style="width:min(100%,760px);height:64px" aria-label="GEEKSKIDSCHOOLWORK"></canvas>
+  <h2>Welcome to GEEKSKIDSCHOOLWORK</h2>
+  <p>The Terms of Service notice has been dismissed for this visit.</p>
+  <p id="returnCountdown" style="margin-top:28px;color:#fff;font-size:20px;font-weight:800;letter-spacing:.04em;">
+    Returning in 5...
+  </p>
+  <p id="closeFallback" style="display:none;color:#aaa;font-size:13px;">
+    This browser did not allow the tab to close automatically. You can close it now.
+  </p>
+</main>
+
+<script>
+(() => {
+  const checkbox = document.getElementById('ageConfirm');
+  const button = document.getElementById('continueButton');
+  const screen = document.getElementById('termsScreen');
+  const site = document.getElementById('siteContent');
+
+  checkbox.addEventListener('change', () => {
+    button.disabled = !checkbox.checked;
+  });
+
+  button.addEventListener('click', () => {
+    if (!checkbox.checked) return;
+    screen.classList.add('dismissed');
+    site.classList.add('visible');
+    document.body.style.overflow = 'auto';
+    setTimeout(() => { screen.style.display = 'none'; }, 380);
+
+    // Show a short return countdown, then ask the browser to close this tab.
+    // Browsers generally permit window.close() only for tabs opened by script.
+    const countdown = document.getElementById('returnCountdown');
+    const fallback = document.getElementById('closeFallback');
+    let seconds = 5;
+    const timer = setInterval(() => {
+      seconds -= 1;
+      if (seconds > 0) {
+        countdown.textContent = `Returning in ${seconds}...`;
+      } else {
+        clearInterval(timer);
+        countdown.textContent = 'Returning...';
+        window.close();
+        setTimeout(() => {
+          fallback.style.display = 'block';
+          countdown.textContent = 'You can close this tab.';
+        }, 300);
+      }
+    }, 1000);
+  });
+
+  // Animated white GEEKSKIDSCHOOLWORK lettering, using the site's
+  // individual-letter wave/rotation style with a subtle white glow.
+  function animateBrand(canvas) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const phrase = 'GEEKSKIDSCHOOLWORK';
+    let width = 0, height = 0, dpr = 1;
+    const fontSize = 29;
+    const speed = 0.0233;
+    const waveAmplitude = 9;
+    const rotationAmplitude = 0.08;
+    const phaseStep = 0.48;
+    const widths = [];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.max(1, window.devicePixelRatio || 1);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `800 ${fontSize}px Arial, Helvetica, sans-serif`;
+      widths.length = 0;
+      for (const char of phrase) widths.push(ctx.measureText(char).width);
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = `800 ${fontSize}px Arial, Helvetica, sans-serif`;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      const total = widths.reduce((a, b) => a + b, 0);
+      const scale = Math.min(1, (width - 12) / total);
+      const scaledTotal = total * scale;
+      let x = (width - scaledTotal) / 2;
+      const t = time * speed / 16.6667;
+      for (let i = 0; i < phrase.length; i++) {
+        const w = widths[i] * scale;
+        const phase = t + i * phaseStep;
+        const y = height / 2 + Math.sin(phase) * waveAmplitude * .55;
+        const rotation = Math.sin(phase) * rotationAmplitude;
+        ctx.save();
+        ctx.translate(x + w / 2, y);
+        ctx.rotate(rotation);
+        ctx.scale(scale, scale);
+        ctx.shadowColor = 'rgba(255,255,255,.38)';
+        ctx.shadowBlur = 7;
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText(phrase[i], 0, 0);
+        ctx.restore();
+        x += w;
+      }
+      requestAnimationFrame(draw);
+    }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    requestAnimationFrame(draw);
+  }
+
+  animateBrand(document.getElementById('brandCanvas'));
+  animateBrand(document.getElementById('brandCanvasAfter'));
+})();
+</script>
+</body>
+</html>
